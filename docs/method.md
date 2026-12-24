@@ -2,7 +2,9 @@
 
 ## Question
 
-Can a cheap phone's browser solve a useful puzzle quickly enough for a login?
+Can a mid-range phone's browser solve a useful puzzle quickly enough for a login?
+
+Only one phone is available, an iQOO Z9. The original aim was to include a cheaper phone. Without one, the results apply to this phone only.
 
 ## Pass marks
 
@@ -19,11 +21,12 @@ The wait is `total_ms`: from starting the solver to receiving the answer.
 
 ## Steps
 
-1. Set the difficulty on the slowest phone, then keep it the same on every device.
+1. Choose one difficulty from a short screening on the phone, then use it for every SHA-256 test. A first 30-run screening pointed to 3,000,000 average hashes.
 2. Screen each setting with 30 runs.
-3. Confirm the best settings with 300 runs per device, spread over several sessions.
-4. Recompute every answer with `npm run check`.
-5. Report each device separately.
+3. Confirm the best settings with 300 runs on the phone, spread over several sessions.
+4. Repeat with battery saver on. This shows one slower condition. It does not stand in for a cheap phone.
+5. Recompute every answer with `npm run check`.
+6. Report the phone and laptop separately.
 
 Zero failures in 300 independent runs means the true failure rate is below about 1%, with 95% confidence, for that device.
 

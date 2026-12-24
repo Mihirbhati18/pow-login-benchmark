@@ -3,9 +3,9 @@
 [![CI](https://github.com/Mihirbhati18/pow-login-benchmark/actions/workflows/ci.yml/badge.svg)](https://github.com/Mihirbhati18/pow-login-benchmark/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-**Can Bitcoin's mining puzzle protect a website login from bots without making people on cheap phones wait?**
+**Can Bitcoin's mining puzzle protect a website login from bots without making a phone user wait?**
 
-Small websites often rely on third-party CAPTCHAs to stop password-guessing bots. A proof-of-work puzzle is an alternative: the browser does a little work before logging in, which costs one user almost nothing but adds up for a bot. The catch is that attackers have faster hardware than phones. This project measures whether the trade is worth it, including where it fails.
+Small websites often rely on third-party CAPTCHAs to stop password-guessing bots. A proof-of-work puzzle is an alternative: the browser does a little work before logging in, which costs one user almost nothing but adds up for a bot. The catch is that attackers have faster hardware than phones. This project measures whether the trade is worth it, including where it fails, using one mid-range phone (iQOO Z9) and a laptop.
 
 <img src="docs/images/benchmark-page.jpg" alt="The test page after 20 runs on a laptop, showing the median, the slowest 5% and a CSV download button" width="300">
 
@@ -16,7 +16,7 @@ Small websites often rely on third-party CAPTCHAs to stop password-guessing bots
 | Step | State |
 |---|---|
 | SHA-256 test page | Working |
-| Phone measurements | Not started |
+| Phone measurements | First screening done on one phone |
 | Equihash and Equi-X in the browser | Not started |
 | Login server with signed, single-use puzzles | Not started |
 
@@ -52,14 +52,14 @@ The tests compare the solver with Node's own SHA-256 on 2,000 inputs, check that
 
 ## Results
 
-None yet. Phone results will be added here with the raw CSV files. The pass marks were [set before testing](docs/method.md).
+No final results yet. Phone results will be added here with the raw CSV files. The pass marks were [set before testing](docs/method.md).
 
 ## Limits
 
 - Proof of work does not stop a large botnet that makes one attempt per device.
 - It does not help when an attacker already has the right password. MFA and passkeys do more there.
 - It needs JavaScript and uses battery.
-- A few phones cannot represent all phones.
+- Only one mid-range phone is tested, so the results say nothing certain about cheaper or older phones, where the wait could be longer.
 
 ## Related work
 

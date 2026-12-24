@@ -9,6 +9,7 @@
 | 25 Dec 2026 | One thread | Several threads | Shared memory needs HTTPS and special headers |
 | 25 Dec 2026 | Solver called for 5,000 nonces at a time | One long call | See below |
 | 25 Dec 2026 | New worker for every run | Reuse one worker | A real login is always a first run |
+| 25 Dec 2026 | Test one phone and limit the claims to it | Ask classmates to test through a public page | Only one phone is available, and the page stays local |
 
 ## The slow first run
 
