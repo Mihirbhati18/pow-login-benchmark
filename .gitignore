@@ -1,0 +1,15 @@
+node_modules/
+results/
+.env
+*.log
+
+# Built from benchmark/assembly by npm run build
+*.wasm
+
+# Personal notes and editor settings
+/PLAN.md
+/HANDOFF.md
+.claude/
+.vscode/
+.idea/
+.DS_Store
