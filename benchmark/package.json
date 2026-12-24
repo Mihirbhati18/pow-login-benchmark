@@ -1,0 +1,19 @@
+{
+  "name": "pow-phone-benchmark",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "asc assembly/sha256.ts -o public/sha256.wasm -O3 --noAssert --runtime stub --initialMemory 1",
+    "test": "npm run build && node --test",
+    "start": "npm run build && node --env-file-if-exists=.env server.js",
+    "check": "node scripts/check-csv.js"
+  },
+  "devDependencies": {
+    "assemblyscript": "^0.28.21"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.9"
+  }
+}
