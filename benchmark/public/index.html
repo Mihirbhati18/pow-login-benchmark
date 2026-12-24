@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Puzzle speed test</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>Puzzle speed test</h1>
+  <p>Times SHA-256 puzzles in this browser. Keep the screen on and stay on this page while it runs.</p>
+
+  <form id="form">
+    <label>Phone or laptop name
+      <input id="device" required maxlength="60" placeholder="e.g. Redmi 12, 4 GB" autocomplete="off">
+    </label>
+    <label>Power
+      <select id="power">
+        <option>On battery</option>
+        <option>Charging</option>
+        <option>Battery saver on</option>
+      </select>
+    </label>
+    <label>Puzzle parts
+      <select id="parts">
+        <option value="5">5 small parts</option>
+        <option value="1">1 large part</option>
+      </select>
+    </label>
+    <label>Average hashes per puzzle
+      <input id="hashes" type="number" inputmode="numeric" min="1000" max="1000000000" value="1000000" required>
+    </label>
+    <button type="button" id="speed" class="secondary">Set for a 1-second median</button>
+    <label>Number of runs
+      <input id="runs" type="number" inputmode="numeric" min="1" max="1000" value="30" required>
+    </label>
+    <button id="start">Start test</button>
+    <button type="button" id="stop" class="secondary" hidden>Stop</button>
+  </form>
+
+  <p id="status" role="status">Ready.</p>
+  <progress id="bar" value="0" max="1" hidden></progress>
+
+  <section id="results" hidden>
+    <h2>This test</h2>
+    <dl>
+      <div><dt>Median</dt><dd id="median">–</dd></div>
+      <div><dt>Slowest 5% start at</dt><dd id="p95">–</dd></div>
+      <div><dt>Solved</dt><dd id="solved">–</dd></div>
+      <div><dt>Problems</dt><dd id="failed">–</dd></div>
+    </dl>
+  </section>
+
+  <section>
+    <h2>Saved on this device</h2>
+    <p id="saved"></p>
+    <button type="button" id="download">Download CSV</button>
+    <button type="button" id="clear" class="secondary">Delete saved results</button>
+  </section>
+</main>
+<script type="module" src="main.js"></script>
+</body>
+</html>
