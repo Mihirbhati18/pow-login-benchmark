@@ -10,7 +10,7 @@
 <body>
 <main>
   <h1>Puzzle speed test</h1>
-  <p>Times SHA-256 puzzles in this browser. Keep the screen on and stay on this page while it runs.</p>
+  <p>Times login puzzles in this browser. Keep the screen on and stay on this page while it runs.</p>
 
   <form id="form">
     <label>Phone or laptop name
@@ -23,13 +23,26 @@
         <option>Battery saver on</option>
       </select>
     </label>
-    <label>Puzzle parts
+    <label>Puzzle
+      <select id="puzzle">
+        <option value="sha256">SHA-256 (as in Bitcoin)</option>
+        <option value="equihash-15">Equihash, 5 MB</option>
+        <option value="equihash-16">Equihash, 9 MB</option>
+        <option value="equihash-17">Equihash, 19 MB</option>
+        <option value="equihash-18">Equihash, 37 MB</option>
+        <option value="equix">Equi-X (as in Tor)</option>
+      </select>
+    </label>
+    <label data-for="sha256">Puzzle parts
       <select id="parts">
         <option value="5">5 small parts</option>
         <option value="1">1 large part</option>
       </select>
     </label>
-    <label>Average hashes per puzzle
+    <label data-for="memory" hidden>Puzzles per login
+      <input id="count" type="number" inputmode="numeric" min="1" max="1000" value="1" required>
+    </label>
+    <label data-for="sha256">Average hashes per puzzle
       <input id="hashes" type="number" inputmode="numeric" min="1000" max="1000000000" value="1000000" required>
     </label>
     <button type="button" id="speed" class="secondary">Set for a 1-second median</button>
