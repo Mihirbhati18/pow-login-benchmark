@@ -21,7 +21,7 @@ The wait is `total_ms`: from starting the solver to receiving the answer.
 
 ## Steps
 
-1. Choose one difficulty from a short screening on the phone, then use it for every SHA-256 test. A first 30-run screening pointed to 3,000,000 average hashes.
+1. Choose one difficulty from a short screening on the phone, then use it for every SHA-256 test. A first 30-run screening pointed to 3,000,000 average hashes. For Equihash and Equi-X, choose the number of puzzles per login the same way, for a median near 1 second.
 2. Screen each setting with 30 runs.
 3. Confirm the best settings with 300 runs on the phone, spread over several sessions.
 4. Repeat with battery saver on. This shows one slower condition. It does not stand in for a cheap phone.

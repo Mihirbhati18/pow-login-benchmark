@@ -12,6 +12,8 @@ const FILES = {
   "/lib.js": ["lib.js", "text/javascript; charset=utf-8"],
   "/worker.js": ["worker.js", "text/javascript; charset=utf-8"],
   "/sha256.wasm": ["sha256.wasm", "application/wasm"],
+  "/equihash.wasm": ["equihash.wasm", "application/wasm"],
+  "/equix.wasm": ["equix.wasm", "application/wasm"],
 };
 
 export const server = createServer(async (req, res) => {

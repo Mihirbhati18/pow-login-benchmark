@@ -10,6 +10,10 @@
 | 25 Dec 2026 | Solver called for 5,000 nonces at a time | One long call | See below |
 | 25 Dec 2026 | New worker for every run | Reuse one worker | A real login is always a first run |
 | 25 Dec 2026 | Test one phone and limit the claims to it | Ask classmates to test through a public page | Only one phone is available, and the page stays local |
+| 25 Dec 2026 | Write our own Equihash solver | Port an existing C++ one | No browser version was found, and one solver that covers four memory sizes makes them comparable |
+| 25 Dec 2026 | Four memory sizes, 5 to 37 MB | One size | Shows how memory affects the wait, within the 64 MB limit |
+| 25 Dec 2026 | Several small puzzles per login | One puzzle with an extra difficulty rule | One Equihash takes far less than a second, and several small ones give a steadier wait |
+| 25 Dec 2026 | Use Tor's Equi-X library | Rewrite it | HashX is complex, and Tor's version comes with known answers to test against |
 
 ## The slow first run
 

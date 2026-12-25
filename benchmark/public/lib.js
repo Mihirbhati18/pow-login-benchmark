@@ -3,6 +3,7 @@ export const COLUMNS = [
   "session_id", "run_no", "timestamp", "device", "user_agent", "puzzle", "parts",
   "expected_hashes", "total_ms", "solve_ms", "hashes_done", "wasm_memory_mb", "power_note",
   "page_hidden", "status", "error", "seed", "nonces",
+  "collision_bits", "attempts", "proofs",
 ];
 
 // Median work as a share of average work: 1 part is exponential, 5 parts is a gamma distribution.
@@ -26,7 +27,26 @@ export function percentile(values, p) {
   return s[lo] + (s[Math.ceil(x)] - s[lo]) * (x - lo);
 }
 
+// Equihash proofs are 32 numbers of `width` bits each, packed to keep the CSV small.
+export function packNumbers(numbers, width) {
+  const bits = [...numbers].map((n) => n.toString(2).padStart(width, "0")).join("");
+  const bytes = bits.match(/.{1,8}/g).map((b) => parseInt(b.padEnd(8, "0"), 2));
+  return btoa(String.fromCharCode(...bytes));
+}
+
+export function unpackNumbers(text, width, count) {
+  const bits = [...atob(text)].map((c) => c.charCodeAt(0).toString(2).padStart(8, "0")).join("");
+  if (bits.length !== Math.ceil((width * count) / 8) * 8) return [];
+  return Array.from({ length: count }, (_, i) => parseInt(bits.slice(i * width, (i + 1) * width), 2));
+}
+
 export const toHex = (bytes) => [...bytes].map((b) => b.toString(16).padStart(2, "0")).join("");
+
+// Answers as text for the CSV. SHA-256 needs only its nonces.
+export function proofText({ puzzle, bits }, proofs) {
+  if (puzzle === "equihash") return proofs.map((p) => packNumbers(p, bits + 1)).join(" ");
+  return puzzle === "equix" ? proofs.map(toHex).join(" ") : "";
+}
 
 function cell(value) {
   let s = String(value ?? "");
