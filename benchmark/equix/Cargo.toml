@@ -1,0 +1,20 @@
+[package]
+name = "equix-wasm"
+version = "0.1.0"
+edition = "2024"
+publish = false
+license = "MIT"
+description = "Browser wrapper around Tor's Equi-X puzzle"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+# LGPL-3.0-only. The "compiler" feature makes native machine code, which a browser cannot run.
+equix = { version = "=0.8.2", default-features = false }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"

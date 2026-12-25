@@ -4,7 +4,10 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "asc assembly/sha256.ts -o public/sha256.wasm -O3 --noAssert --runtime stub --initialMemory 1",
+    "build": "npm run build:sha256 && npm run build:equihash",
+    "build:sha256": "asc assembly/sha256.ts -o public/sha256.wasm -O3 --noAssert --runtime stub --initialMemory 1",
+    "build:equihash": "asc assembly/equihash.ts -o public/equihash.wasm -O3 --noAssert --runtime stub --initialMemory 1",
+    "build:equix": "docker build --output type=local,dest=equix/out equix && node -e \"fs.copyFileSync('equix/out/equix.wasm','public/equix.wasm')\"",
     "test": "npm run build && node --test",
     "start": "npm run build && node --env-file-if-exists=.env server.js",
     "check": "node scripts/check-csv.js"

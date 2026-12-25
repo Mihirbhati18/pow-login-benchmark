@@ -15,7 +15,7 @@ function solvedRow(parts, expected) {
   setSeed(seed);
   const nonces = Array.from({ length: parts }, (_, p) => wasm.solve(p, 0, 0xffffffff, targetFor(expected, parts)));
   return {
-    seed: seed.toString("hex"), parts, expected_hashes: expected, nonces: nonces.join(" "),
+    puzzle: "sha256", seed: seed.toString("hex"), parts, expected_hashes: expected, nonces: nonces.join(" "),
     hashes_done: nonces.reduce((s, n) => s + n + 1, 0),
   };
 }
