@@ -16,9 +16,9 @@ Small websites often rely on third-party CAPTCHAs to stop password-guessing bots
 | Step | State |
 |---|---|
 | Test page | Working |
-| Phone measurements | Screening on one phone, nearly done |
+| Phone measurements | Screening done on one phone, final tests next |
 | Equihash and Equi-X in the browser | Working |
-| Login server with signed, single-use puzzles | Not started |
+| Login server with signed, single-use puzzles | Working |
 
 ## What works now
 
@@ -26,6 +26,7 @@ Small websites often rely on third-party CAPTCHAs to stop password-guessing bots
   - **SHA-256**, as in Bitcoin, as 1 large puzzle or 5, 20 or 50 small ones
   - **Equihash**, written for this project, at four memory sizes from 5 to 37 MB
   - **Equi-X**, using Tor's own library, with about 3 MB
+- A login server that asks for a puzzle after repeated failures, and refuses reused, expired, edited or stolen answers
 - A setting that finds the difficulty for a 1-second median on a device
 - Crashes, timeouts and closed pages are recorded instead of lost
 - CSV export, plus a checker that verifies every answer without using the solvers
@@ -45,6 +46,8 @@ The Equi-X puzzle needs one extra build step with [Docker](https://www.docker.co
 
 Open the address it prints. To test a phone, use the Wi-Fi address with both devices on the same network. The full steps are in [benchmark/README.md](benchmark/README.md).
 
+To try the login server, see [server/README.md](server/README.md).
+
 ## Tests
 
 ```
@@ -58,6 +61,8 @@ The 18 tests check that:
 - every Equihash answer passes a separately written checker, with about 2 answers per list, as theory predicts
 - Equi-X gives the same answers as Tor's original C version
 - altered answers are rejected
+
+The login server has 95 tests of its own, covering replayed, expired, edited and moved puzzles, junk input, and guesses sent all at once. Run them with `python -m pytest` in the `server` folder.
 
 The Equi-X tests are skipped until it has been built.
 
@@ -78,7 +83,7 @@ The idea is not new. [ALTCHA](https://altcha.org), [mCaptcha](https://mcaptcha.o
 
 ## Tech stack
 
-AssemblyScript, Rust, WebAssembly, JavaScript, Node.js, Docker, GitHub Actions
+AssemblyScript, Rust, WebAssembly, JavaScript, Node.js, Python, FastAPI, pytest, Docker, GitHub Actions
 
 ## Docs
 

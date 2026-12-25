@@ -61,3 +61,44 @@ A login can ask for several small puzzles. Each one uses the same seed with its 
 ## Safety
 
 The server only answers GET requests for eight listed files, so it cannot expose anything else on the laptop. It has no login and receives no results. Stop it when testing is finished.
+
+The login server listens only on this computer unless told otherwise, and also serves a fixed list of files.
+
+## Login server
+
+```mermaid
+sequenceDiagram
+  participant B as Browser
+  participant S as Server
+  B->>S: username and password
+  alt few recent failures
+    S-->>B: logged in, or wrong password
+  else too many
+    S-->>B: signed puzzle
+    B->>B: solve it in a worker
+    B->>S: username, password and answer
+    S->>S: check the answer, then the password
+    S-->>B: logged in, or wrong password
+  end
+```
+
+An answer is checked in this order, cheapest first:
+
+1. **Size and format**, before any hashing
+2. **Signature**, which also covers the account and address, so an answer cannot be moved to another login
+3. **Expiry**, after 2 minutes
+4. **Single use.** The puzzle is marked as used before its solution is checked, so copies sent together cannot both pass
+5. **Solution**, stopping at the first wrong part
+
+Nothing is stored when a puzzle is handed out, so asking for many puzzles uses no memory. Only used puzzles are remembered, until they expire.
+
+Each attempt is counted as a failure before the password check, and taken back if the password is right. Without this, many guesses sent together would all get in before the first one was counted.
+
+A wrong puzzle answer counts against the address, not the account. Otherwise anyone could lock an account without solving anything.
+
+| File in `server/app` | Job |
+|---|---|
+| `main.py` | Login endpoint, password check, size limit |
+| `challenges.py` | Makes and checks signed puzzles |
+| `puzzles.py` | Checks SHA-256 and Equihash in Python, and Equi-X through Node |
+| `limits.py` | Rate limits and the rule for needing a puzzle |
