@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Log in</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="login.css">
+</head>
+<body>
+<main>
+  <h1>Log in</h1>
+  <p>A test login for the proof-of-work study. It uses made-up accounts only.</p>
+  <form id="form">
+    <label>Username
+      <input id="username" required maxlength="64" autocomplete="off" autocapitalize="none" spellcheck="false">
+    </label>
+    <label>Password
+      <input id="password" type="password" required maxlength="128" autocomplete="off">
+    </label>
+    <button id="submit">Log in</button>
+  </form>
+  <p id="status" role="status"></p>
+  <noscript><p>This page needs JavaScript.</p></noscript>
+</main>
+<script type="module" src="login.js"></script>
+</body>
+</html>
