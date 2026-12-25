@@ -8,7 +8,7 @@ export const COLUMNS = [
 
 // Settings for the phone tests, chosen after the first screening. See docs/method.md.
 export const STUDY_HASHES = 2800000;
-export const STUDY_COUNTS = { "equihash-15": 50, "equihash-16": 20, "equihash-17": 7, "equihash-18": 3 };
+export const STUDY_COUNTS = { "equihash-15": 50, "equihash-16": 20, "equihash-17": 7, "equihash-18": 3, equix: 7 };
 
 // Median work as a share of average work. Work over several parts follows a gamma
 // distribution; this is the Wilson-Hilferty approximation, within 0.1% for 5 or more parts.

@@ -30,9 +30,9 @@ The wait is `total_ms`: from starting the solver to receiving the answer.
    | Equihash 9 MB | 20 puzzles |
    | Equihash 19 MB | 7 puzzles |
    | Equihash 37 MB | 3 puzzles |
-   | Equi-X | Not set yet |
+   | Equi-X | 7 puzzles |
 
-   The first screening used 3,000,000 hashes and 57, 23, 9 and 3 Equihash puzzles. These were lowered before the final tests, because several medians came out just over 1 second.
+   The first screening used 3,000,000 hashes and 57, 23, 9 and 3 Equihash puzzles. These were lowered before the final tests, because several medians came out just over 1 second. Equi-X was screened with 7 puzzles and is unchanged.
 2. Screen each setting with 30 runs.
 3. Confirm the best settings with 300 runs on the phone, spread over several sessions.
 4. Repeat with battery saver on. This shows one slower condition. It does not stand in for a cheap phone.

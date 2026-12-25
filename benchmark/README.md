@@ -19,7 +19,7 @@ To include Equi-X, start Docker and run `npm run build:equix` once.
 ## Test method
 
 1. Set the phone's screen timeout to 10 minutes or more. Turn battery saver off.
-2. Choose a puzzle. The page fills in the settings from [the test method](../docs/method.md). Equi-X has none yet, so tap **Set for a 1-second median** once and keep that number.
+2. Choose a puzzle. The page fills in the settings from [the test method](../docs/method.md). Do not tap **Set for a 1-second median**, which is for trying a new device.
 3. Do 30 runs first, then 300 for the final test, spread over several sessions.
 4. Test SHA-256 with 5, 20 and 50 parts, using the same number of hashes.
 5. Download the CSV, move it to `results/` on the laptop and check it:
