@@ -16,14 +16,14 @@ Small websites often rely on third-party CAPTCHAs to stop password-guessing bots
 | Step | State |
 |---|---|
 | Test page | Working |
-| Phone measurements | First screening done on one phone |
-| Equihash and Equi-X in the browser | Working on a laptop, phone tests next |
+| Phone measurements | Screening on one phone, nearly done |
+| Equihash and Equi-X in the browser | Working |
 | Login server with signed, single-use puzzles | Not started |
 
 ## What works now
 
 - Three puzzles in WebAssembly, run in a Web Worker so the page stays responsive:
-  - **SHA-256**, as in Bitcoin, as one large puzzle or five small ones
+  - **SHA-256**, as in Bitcoin, as 1 large puzzle or 5, 20 or 50 small ones
   - **Equihash**, written for this project, at four memory sizes from 5 to 37 MB
   - **Equi-X**, using Tor's own library, with about 3 MB
 - A setting that finds the difficulty for a 1-second median on a device
@@ -52,7 +52,7 @@ cd benchmark
 npm test
 ```
 
-The 17 tests check that:
+The 18 tests check that:
 
 - SHA-256 matches Node's own version on 2,000 inputs
 - every Equihash answer passes a separately written checker, with about 2 answers per list, as theory predicts

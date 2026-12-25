@@ -21,7 +21,18 @@ The wait is `total_ms`: from starting the solver to receiving the answer.
 
 ## Steps
 
-1. Choose one difficulty from a short screening on the phone, then use it for every SHA-256 test. A first 30-run screening pointed to 3,000,000 average hashes. For Equihash and Equi-X, choose the number of puzzles per login the same way, for a median near 1 second.
+1. Choose settings from a short screening, for a median near 1 second. Then keep them fixed:
+
+   | Puzzle | Setting |
+   |---|---|
+   | SHA-256 | 2,800,000 average hashes, in 5, 20 or 50 parts |
+   | Equihash 5 MB | 50 puzzles |
+   | Equihash 9 MB | 20 puzzles |
+   | Equihash 19 MB | 7 puzzles |
+   | Equihash 37 MB | 3 puzzles |
+   | Equi-X | Not set yet |
+
+   The first screening used 3,000,000 hashes and 57, 23, 9 and 3 Equihash puzzles. These were lowered before the final tests, because several medians came out just over 1 second.
 2. Screen each setting with 30 runs.
 3. Confirm the best settings with 300 runs on the phone, spread over several sessions.
 4. Repeat with battery saver on. This shows one slower condition. It does not stand in for a cheap phone.
@@ -30,9 +41,24 @@ The wait is `total_ms`: from starting the solver to receiving the answer.
 
 Zero failures in 300 independent runs means the true failure rate is below about 1%, with 95% confidence, for that device.
 
-## Why five parts
+## Why split a puzzle into parts
 
-The work in one puzzle is random. In theory, a single puzzle's p95 is about 4.32 times its median, so it cannot meet both time targets at a 1-second median. With five parts the ratio is about 1.96. This assumes a steady speed, so a phone that slows down when hot will do worse.
+The work in one puzzle is random. In theory, the wait varies less as the number of parts grows:
+
+| SHA-256 parts | p95 compared with median |
+|---|---|
+| 1 | 4.32 times |
+| 5 | 1.96 times |
+| 20 | 1.42 times |
+| 50 | 1.25 times |
+
+This assumes a steady speed, so a phone that slows down when hot will do worse.
+
+## Keeping the comparison fair
+
+A login with 50 small Equihash puzzles has a steadier wait than one with 5 SHA-256 parts, but that comes from the number of parts, not from using memory. Steadiness must only be compared between settings with a similar number of parts. SHA-256 with 20 and 50 parts was added for this.
+
+The reason to use memory is to reduce an attacker's hardware advantage, which these phone tests do not measure.
 
 ## Stop rule
 

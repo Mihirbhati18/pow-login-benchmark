@@ -14,6 +14,7 @@
 | 25 Dec 2026 | Four memory sizes, 5 to 37 MB | One size | Shows how memory affects the wait, within the 64 MB limit |
 | 25 Dec 2026 | Several small puzzles per login | One puzzle with an extra difficulty rule | One Equihash takes far less than a second, and several small ones give a steadier wait |
 | 25 Dec 2026 | Use Tor's Equi-X library | Rewrite it | HashX is complex, and Tor's version comes with known answers to test against |
+| 25 Dec 2026 | Add SHA-256 with 20 and 50 parts | Compare 5 parts with 50 Equihash puzzles | More parts make any puzzle steadier, so the first comparison was unfair |
 
 ## The slow first run
 
