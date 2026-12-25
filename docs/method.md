@@ -64,6 +64,30 @@ Equihash is still steadier at the same number of parts. In the screening, 85% of
 
 The reason to use memory is to reduce an attacker's hardware advantage, which these phone tests do not measure.
 
+## Server checks
+
+The pass marks for the login server were also set before it was built.
+
+| Measure | Target |
+|---|---|
+| p95 time to check an answer | under 5 ms |
+| Reused, expired or edited puzzles accepted | 0 |
+| Junk answers | refused without a crash or growing memory |
+
+First measurement, 25 December 2026, on the study laptop. 2,000 checks for each row, one at a time, not counting the password check:
+
+| Puzzle | Correct answer, p95 | Wrong answer, p95 |
+|---|---|---|
+| SHA-256, 20 parts | 0.06 ms | 0.03 ms |
+| SHA-256, 50 parts | 0.11 ms | 0.04 ms |
+| Equihash 5 MB | 2.55 ms | 0.16 ms |
+| Equihash 9 MB | 0.99 ms | 0.11 ms |
+| Equihash 19 MB | 0.36 ms | 0.08 ms |
+| Equihash 37 MB | 0.17 ms | 0.08 ms |
+| Equi-X | 2.46 ms | 0.40 ms |
+
+All are under 5 ms. The wrong answers here fail at the first part. Someone who sends mostly correct parts can make a check take up to the time for a correct answer. These are Python checks, and faster code would lower the times.
+
 ## Stop rule
 
 Equihash and Equi-X get one week to run in a browser. If neither works, SHA-256 will be compared with Argon2id, and the failed attempt will be reported.
