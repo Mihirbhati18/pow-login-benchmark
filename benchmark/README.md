@@ -17,7 +17,7 @@ npm start
 ## Test method
 
 1. Set the phone's screen timeout to 10 minutes or more. Turn battery saver off.
-2. On the **slowest** phone, choose 5 small parts and tap **Set for a 1-second median**. Write the number down and use it on every device.
+2. Choose 5 small parts and enter the difficulty from [the test method](../docs/method.md). For a new device, **Set for a 1-second median** suggests one.
 3. Do 30 runs first, then 300 for the final test, spread over several sessions.
 4. Repeat with 1 large part, using the same number of hashes.
 5. Download the CSV, move it to `results/` on the laptop and check it:
