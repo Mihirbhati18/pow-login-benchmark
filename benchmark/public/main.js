@@ -1,4 +1,4 @@
-import { targetFor, hashesForOneSecond, percentile, proofText, toHex, toCsv } from "./lib.js";
+import { STUDY_COUNTS, STUDY_HASHES, targetFor, hashesForOneSecond, percentile, proofText, toHex, toCsv } from "./lib.js";
 
 const $ = (id) => document.getElementById(id);
 const ROWS = "pow-rows";
@@ -48,6 +48,8 @@ function chosenPuzzle() {
 function showSettings() {
   const kind = $("puzzle").value === "sha256" ? "sha256" : "memory";
   for (const el of document.querySelectorAll("[data-for]")) el.hidden = el.dataset.for !== kind;
+  $("count").value = STUDY_COUNTS[$("puzzle").value] ?? 1;
+  $("hashes").value = STUDY_HASHES;
 }
 $("puzzle").onchange = showSettings;
 

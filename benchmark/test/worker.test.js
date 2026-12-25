@@ -35,7 +35,9 @@ async function solveAndCheck(options) {
   assert.equal(answerIsValid({ ...row, seed: randomBytes(32).toString("hex") }), false);
 }
 
-test("worker solves SHA-256", () => solveAndCheck({ puzzle: "sha256", parts: 5, expected: 50000, target: targetFor(50000, 5) }));
+test("worker solves SHA-256", async () => {
+  for (const parts of [1, 5, 20, 50]) await solveAndCheck({ puzzle: "sha256", parts, expected: 50000, target: targetFor(50000, parts) });
+});
 
 test("worker solves Equihash", async () => {
   await solveAndCheck({ puzzle: "equihash", bits: 15, parts: 4 });

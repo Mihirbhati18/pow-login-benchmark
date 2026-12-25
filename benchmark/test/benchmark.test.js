@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { randomBytes } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { COLUMNS, hashesForOneSecond, parseCsv, percentile, targetFor, toCsv } from "../public/lib.js";
+import { COLUMNS, hashesForOneSecond, medianShare, parseCsv, percentile, targetFor, toCsv } from "../public/lib.js";
 import { answerIsValid, hashOf } from "../scripts/check-csv.js";
 import { server } from "../server.js";
 
@@ -40,6 +40,17 @@ test("solve returns the first valid nonce, and -1 when there is none", () => {
   for (let n = 0; n < nonce; n++) assert.ok(hashOf(seed.toString("hex"), 0, n).readUInt32BE(0) >= target);
   assert.ok(hashOf(seed.toString("hex"), 0, nonce).readUInt32BE(0) < target);
   assert.equal(wasm.solve(0, 0, 1000, 0), -1);
+});
+
+test("median work matches the formula used to set difficulty", () => {
+  for (const parts of [1, 5, 20, 50]) {
+    const work = Array.from({ length: 40000 }, () => {
+      let sum = 0;
+      for (let i = 0; i < parts; i++) sum -= Math.log(1 - Math.random());
+      return sum / parts;
+    });
+    assert.ok(Math.abs(percentile(work, 0.5) / medianShare(parts) - 1) < 0.04, `${parts} parts`);
+  }
 });
 
 test("average work matches the chosen difficulty, for 1 and 5 parts", () => {
