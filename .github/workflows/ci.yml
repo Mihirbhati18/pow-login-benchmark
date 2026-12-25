@@ -26,4 +26,6 @@ jobs:
           cache: npm
           cache-dependency-path: benchmark/package-lock.json
       - run: npm ci
+      - name: Build Equi-X
+        run: npm run build:equix
       - run: npm test
