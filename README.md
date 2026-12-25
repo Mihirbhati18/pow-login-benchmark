@@ -15,18 +15,20 @@ Small websites often rely on third-party CAPTCHAs to stop password-guessing bots
 
 | Step | State |
 |---|---|
-| SHA-256 test page | Working |
+| Test page | Working |
 | Phone measurements | First screening done on one phone |
-| Equihash and Equi-X in the browser | Not started |
+| Equihash and Equi-X in the browser | Working on a laptop, phone tests next |
 | Login server with signed, single-use puzzles | Not started |
 
 ## What works now
 
-- SHA-256 puzzle solver in WebAssembly, run in a Web Worker so the page stays responsive
-- One large puzzle or five small ones, to compare how much the wait varies
+- Three puzzles in WebAssembly, run in a Web Worker so the page stays responsive:
+  - **SHA-256**, as in Bitcoin, as one large puzzle or five small ones
+  - **Equihash**, written for this project, at four memory sizes from 5 to 37 MB
+  - **Equi-X**, using Tor's own library, with about 3 MB
 - A setting that finds the difficulty for a 1-second median on a device
 - Crashes, timeouts and closed pages are recorded instead of lost
-- CSV export, plus a checker that recomputes every answer with a separate SHA-256
+- CSV export, plus a checker that verifies every answer without using the solvers
 
 ## Quick start
 
@@ -39,6 +41,8 @@ npm ci
 npm start
 ```
 
+The Equi-X puzzle needs one extra build step with [Docker](https://www.docker.com): `npm run build:equix`. The other puzzles work without it.
+
 Open the address it prints. To test a phone, use the Wi-Fi address with both devices on the same network. The full steps are in [benchmark/README.md](benchmark/README.md).
 
 ## Tests
@@ -48,7 +52,14 @@ cd benchmark
 npm test
 ```
 
-The tests compare the solver with Node's own SHA-256 on 2,000 inputs, check that the difficulty gives the expected amount of work, and confirm that altered answers are rejected.
+The 17 tests check that:
+
+- SHA-256 matches Node's own version on 2,000 inputs
+- every Equihash answer passes a separately written checker, with about 2 answers per list, as theory predicts
+- Equi-X gives the same answers as Tor's original C version
+- altered answers are rejected
+
+The Equi-X tests are skipped until it has been built.
 
 ## Results
 
@@ -67,7 +78,7 @@ The idea is not new. [ALTCHA](https://altcha.org), [mCaptcha](https://mcaptcha.o
 
 ## Tech stack
 
-AssemblyScript, WebAssembly, JavaScript, Node.js, GitHub Actions
+AssemblyScript, Rust, WebAssembly, JavaScript, Node.js, Docker, GitHub Actions
 
 ## Docs
 
@@ -79,4 +90,4 @@ AssemblyScript, WebAssembly, JavaScript, Node.js, GitHub Actions
 
 Mihir Bhati ([@Mihirbhati18](https://github.com/Mihirbhati18)), B.Tech CSE, VIT Chennai. Course project.
 
-Released under the [MIT License](LICENSE).
+Released under the [MIT License](LICENSE). The Equi-X build uses the `equix` and `hashx` libraries from the Tor Project, which are LGPL-3.0-only. They are downloaded when you build and are not stored in this repository.
