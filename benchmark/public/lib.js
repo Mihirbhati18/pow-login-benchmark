@@ -6,8 +6,13 @@ export const COLUMNS = [
   "collision_bits", "attempts", "proofs",
 ];
 
-// Median work as a share of average work: 1 part is exponential, 5 parts is a gamma distribution.
-export const MEDIAN_SHARE = { 1: Math.LN2, 5: 4.6709 / 5 };
+// Settings for the phone tests, chosen after the first screening. See docs/method.md.
+export const STUDY_HASHES = 2800000;
+export const STUDY_COUNTS = { "equihash-15": 50, "equihash-16": 20, "equihash-17": 7, "equihash-18": 3, equix: 7 };
+
+// Median work as a share of average work. Work over several parts follows a gamma
+// distribution; this is the Wilson-Hilferty approximation, within 0.1% for 5 or more parts.
+export const medianShare = (parts) => (parts === 1 ? Math.LN2 : (1 - 1 / (9 * parts)) ** 3);
 
 // First 32 bits of the hash must be below this value.
 export function targetFor(expectedHashes, parts) {
@@ -16,7 +21,7 @@ export function targetFor(expectedHashes, parts) {
 
 // Difficulty that should give a 1-second median at this speed.
 export function hashesForOneSecond(hashesPerSecond, parts) {
-  return Math.round(hashesPerSecond / MEDIAN_SHARE[parts]);
+  return Math.round(hashesPerSecond / medianShare(parts));
 }
 
 export function percentile(values, p) {
