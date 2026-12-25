@@ -39,6 +39,8 @@ The wait is `total_ms`: from starting the solver to receiving the answer.
 5. Recompute every answer with `npm run check`.
 6. Report the phone and laptop separately.
 
+A run is left out of the timing if the page was hidden while it ran, because phones slow down hidden pages. The CSV marks these runs. They are repeated, and the number left out is reported. A run is never left out just for being slow. This rule was added after the screening, where one hidden run took 5.7 seconds, and before the final tests.
+
 Zero failures in 300 independent runs means the true failure rate is below about 1%, with 95% confidence, for that device.
 
 ## Why split a puzzle into parts
@@ -56,7 +58,9 @@ This assumes a steady speed, so a phone that slows down when hot will do worse.
 
 ## Keeping the comparison fair
 
-A login with 50 small Equihash puzzles has a steadier wait than one with 5 SHA-256 parts, but that comes from the number of parts, not from using memory. Steadiness must only be compared between settings with a similar number of parts. SHA-256 with 20 and 50 parts was added for this.
+The number of parts has a large effect on how steady the wait is, so steadiness is only compared between settings with a similar number of parts. SHA-256 with 20 and 50 parts was added for this.
+
+Equihash is still steadier at the same number of parts. In the screening, 85% of its puzzles were solved with the first list, so each one takes a similar time, while the work in every SHA-256 part is random. In theory, the p95 for 20 parts is 1.17 times the median for Equihash and 1.42 times for SHA-256. This comes from how the puzzle works, not from how much memory it uses.
 
 The reason to use memory is to reduce an attacker's hardware advantage, which these phone tests do not measure.
 

@@ -50,12 +50,14 @@ function main(files) {
     const solved = list.filter((r) => r.status === "solved");
     const wrong = solved.filter((r) => !answerIsValid(r)).length;
     bad += wrong;
-    const t = solved.map((r) => Number(r.total_ms)); // full wait, including starting the solver
+    // Phones slow down hidden pages, so those runs are left out of the timing. See docs/method.md.
+    const timed = solved.filter((r) => r.page_hidden !== "true");
+    const t = timed.map((r) => Number(r.total_ms)); // full wait, including starting the solver
     const isHash = list[0].puzzle === "sha256";
-    const speeds = solved.map((r) => (isHash ? r.hashes_done / 1e6 : Number(r.attempts)) / (r.solve_ms / 1000));
+    const speeds = timed.map((r) => (isHash ? r.hashes_done / 1e6 : Number(r.attempts)) / (r.solve_ms / 1000));
     const middle = (list) => percentile(list, 0.5).toFixed(2);
     console.log(name);
-    console.log(`  runs ${list.length}, solved ${solved.length}, problems ${list.length - solved.length}, wrong answers ${wrong}, page hidden ${list.filter((r) => r.page_hidden === "true").length}`);
+    console.log(`  runs ${list.length}, solved ${solved.length}, problems ${list.length - solved.length}, wrong answers ${wrong}, left out because the page was hidden ${solved.length - timed.length}`);
     if (t.length) console.log(`  wait: median ${percentile(t, 0.5).toFixed(0)} ms, p95 ${percentile(t, 0.95).toFixed(0)} ms, slowest ${Math.max(...t).toFixed(0)} ms, solver memory ${solved[0].wasm_memory_mb} MB`);
     if (speeds.length >= 10) console.log(`  speed: ${middle(speeds.slice(0, 5))} ${isHash ? "million hashes" : "attempts"} per second in the first 5 runs, ${middle(speeds.slice(-5))} in the last 5`);
   }
