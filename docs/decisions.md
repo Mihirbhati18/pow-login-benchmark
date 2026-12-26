@@ -21,6 +21,8 @@
 | 25 Dec 2026 | Signed puzzles, with only used ones stored | Store every puzzle handed out | Asking for many puzzles then costs the server no memory |
 | 25 Dec 2026 | One try per puzzle | Allow corrections | Stops someone sending the same puzzle repeatedly to use up server time |
 | 25 Dec 2026 | Keep counts in memory | Redis | One process is enough for this step |
+| 26 Dec 2026 | Add an attacker test, including our own graphics card programs | Stop after the phone and server tests | More time is available, and this is the reason for using memory-hard puzzles |
+| 26 Dec 2026 | Fix the conclusions table before measuring | Decide after seeing results | Stops us choosing a mark that suits the result |
 
 ## The slow first run
 
