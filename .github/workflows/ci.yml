@@ -29,3 +29,28 @@ jobs:
       - name: Build Equi-X
         run: npm run build:equix
       - run: npm test
+
+  server:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      matrix:
+        python: ["3.10", "3.13"]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: benchmark/package-lock.json
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: server/requirements*.txt
+      - name: Build the solvers
+        working-directory: benchmark
+        run: npm ci && npm run build && npm run build:equix
+      - name: Test the server
+        working-directory: server
+        run: pip install -r requirements-dev.txt && python -m pytest

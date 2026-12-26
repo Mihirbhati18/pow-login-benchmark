@@ -1,29 +1,15 @@
 // Runs the real worker file outside a browser and checks its answers with separate code.
 import assert from "node:assert/strict";
 import { randomBytes } from "node:crypto";
-import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import vm from "node:vm";
 import { proofText, targetFor } from "../public/lib.js";
 import { answerIsValid } from "../scripts/check-csv.js";
 import { equixIsBuilt } from "../scripts/equix.js";
-
-const source = readFileSync(new URL("../public/worker.js", import.meta.url), "utf8");
-
-function ask(message) {
-  return new Promise((resolve) => {
-    const context = vm.createContext({
-      WebAssembly, performance, postMessage: resolve,
-      fetch: async (file) => new Response(readFileSync(new URL(`../public/${file}`, import.meta.url))),
-    });
-    vm.runInContext(source, context);
-    context.onmessage({ data: message });
-  });
-}
+import { askWorker } from "../scripts/run-worker.js";
 
 async function solveAndCheck(options) {
   const seed = new Uint8Array(randomBytes(32));
-  const result = await ask({ type: "run", seed, ...options });
+  const result = await askWorker({ type: "run", seed, ...options });
   assert.equal(result.ok, true, result.error);
   assert.ok(result.ms > 0 && result.memoryMb > 0);
   const row = {
@@ -47,6 +33,6 @@ test("worker solves Equihash", async () => {
 test("worker solves Equi-X", { skip: equixIsBuilt() ? false : "run npm run build:equix first" }, () => solveAndCheck({ puzzle: "equix", parts: 6 }));
 
 test("worker reports an unusable setting instead of hanging", async () => {
-  const result = await ask({ type: "run", puzzle: "missing", seed: new Uint8Array(32), parts: 1 });
+  const result = await askWorker({ type: "run", puzzle: "missing", seed: new Uint8Array(32), parts: 1 });
   assert.equal(result.ok, false);
 });

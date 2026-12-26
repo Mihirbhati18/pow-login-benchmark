@@ -16,6 +16,11 @@
 | 25 Dec 2026 | Use Tor's Equi-X library | Rewrite it | HashX is complex, and Tor's version comes with known answers to test against |
 | 25 Dec 2026 | Add SHA-256 with 20 and 50 parts | Compare 5 parts with 50 Equihash puzzles | More parts make any puzzle steadier, so the first comparison was unfair |
 | 25 Dec 2026 | Leave out runs where the page was hidden, and repeat them | Keep every run | Phones slow hidden pages, which does not reflect someone waiting to log in |
+| 25 Dec 2026 | Check answers in Python, separately from the solvers | Reuse the browser code | A solver bug cannot hide itself |
+| 25 Dec 2026 | Check Equi-X through a Node process | The `wasmtime` Python library | Windows blocked its library file on the study laptop, and Node is already needed |
+| 25 Dec 2026 | Signed puzzles, with only used ones stored | Store every puzzle handed out | Asking for many puzzles then costs the server no memory |
+| 25 Dec 2026 | One try per puzzle | Allow corrections | Stops someone sending the same puzzle repeatedly to use up server time |
+| 25 Dec 2026 | Keep counts in memory | Redis | One process is enough for this step |
 
 ## The slow first run
 
