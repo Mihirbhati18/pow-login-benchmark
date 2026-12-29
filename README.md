@@ -19,7 +19,7 @@ Small websites often rely on third-party CAPTCHAs to stop password-guessing bots
 | Phone measurements | Screening done on one phone, final tests next |
 | Equihash and Equi-X in the browser | Working |
 | Login server with signed, single-use puzzles | Working |
-| Attacker test on a graphics card and processor | [Planned](docs/attacker-test.md) |
+| Attacker test on a graphics card and processor | [Done](docs/attacker-results.md) |
 
 ## What works now
 
@@ -80,7 +80,7 @@ No final results yet. Phone results will be added here with the raw CSV files. T
 
 ## Related work
 
-The idea is not new. [ALTCHA](https://altcha.org), [mCaptcha](https://mcaptcha.org) and [HeCAPTe](https://www.drupal.org/project/hecapte_captcha) use proof of work in place of CAPTCHAs, and Tor uses [Equi-X](https://spec.torproject.org/hspow-spec/v1-equix.html) to protect onion services. This project's aim is a fair, repeatable measurement.
+The idea is not new. [ALTCHA](https://altcha.org), [mCaptcha](https://mcaptcha.org) and [HeCAPTe](https://www.drupal.org/project/hecapte_captcha) use proof of work in place of CAPTCHAs, and HeCAPTe already protects a login with Equihash in much the same way as this project, and Tor uses [Equi-X](https://spec.torproject.org/hspow-spec/v1-equix.html) to protect onion services. This project's aim is a fair, repeatable measurement.
 
 ## Tech stack
 
@@ -90,7 +90,8 @@ AssemblyScript, Rust, WebAssembly, JavaScript, Node.js, Python, FastAPI, pytest,
 
 - [How it works](docs/architecture.md)
 - [Test method and pass marks](docs/method.md)
-- [Attacker test plan](docs/attacker-test.md)
+- [Attacker test plan](docs/attacker-test.md) and [results](docs/attacker-results.md)
+- [How the results compare with published research](docs/related-work.md)
 - [Decisions](docs/decisions.md)
 
 ## Author
