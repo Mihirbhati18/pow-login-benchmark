@@ -1,6 +1,6 @@
 # Attacker test
 
-Status: planned. Written on 26 December 2026, before any attacker measurement.
+Status: done, see [the results](attacker-results.md). This plan was written on 26 December 2026, before any attacker measurement.
 
 ## Question
 

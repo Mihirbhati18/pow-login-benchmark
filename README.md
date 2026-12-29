@@ -19,7 +19,7 @@ Small websites often rely on third-party CAPTCHAs to stop password-guessing bots
 | Phone measurements | Screening done on one phone, final tests next |
 | Equihash and Equi-X in the browser | Working |
 | Login server with signed, single-use puzzles | Working |
-| Attacker test on a graphics card and processor | [Planned](docs/attacker-test.md) |
+| Attacker test on a graphics card and processor | [Done](docs/attacker-results.md) |
 
 ## What works now
 
@@ -90,7 +90,7 @@ AssemblyScript, Rust, WebAssembly, JavaScript, Node.js, Python, FastAPI, pytest,
 
 - [How it works](docs/architecture.md)
 - [Test method and pass marks](docs/method.md)
-- [Attacker test plan](docs/attacker-test.md)
+- [Attacker test plan](docs/attacker-test.md) and [results](docs/attacker-results.md)
 - [Decisions](docs/decisions.md)
 
 ## Author
