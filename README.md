@@ -91,6 +91,7 @@ AssemblyScript, Rust, WebAssembly, JavaScript, Node.js, Python, FastAPI, pytest,
 - [How it works](docs/architecture.md)
 - [Test method and pass marks](docs/method.md)
 - [Attacker test plan](docs/attacker-test.md) and [results](docs/attacker-results.md)
+- [How the results compare with published research](docs/related-work.md)
 - [Decisions](docs/decisions.md)
 
 ## Author
