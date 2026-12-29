@@ -80,7 +80,7 @@ No final results yet. Phone results will be added here with the raw CSV files. T
 
 ## Related work
 
-The idea is not new. [ALTCHA](https://altcha.org), [mCaptcha](https://mcaptcha.org) and [HeCAPTe](https://www.drupal.org/project/hecapte_captcha) use proof of work in place of CAPTCHAs, and Tor uses [Equi-X](https://spec.torproject.org/hspow-spec/v1-equix.html) to protect onion services. This project's aim is a fair, repeatable measurement.
+The idea is not new. [ALTCHA](https://altcha.org), [mCaptcha](https://mcaptcha.org) and [HeCAPTe](https://www.drupal.org/project/hecapte_captcha) use proof of work in place of CAPTCHAs, and HeCAPTe already protects a login with Equihash in much the same way as this project, and Tor uses [Equi-X](https://spec.torproject.org/hspow-spec/v1-equix.html) to protect onion services. This project's aim is a fair, repeatable measurement.
 
 ## Tech stack
 
