@@ -28,6 +28,8 @@ Each source was opened and read, except where marked. Calculations of ours are l
 
 **Early Equihash miners.** One author's first graphics card solver for Zcash reached 27.2 solutions a second on a GTX 980, no faster than his own processor version. A 2021 report by Equihash's designers lists 800 a second on a GTX 1080. The cards differ, but not by nearly that much, so most of the gain came from better code. Our conclusion would change if someone made our Equihash solver only 1.6 to 1.9 times faster, so **it should be treated as provisional.**
 
+Our graphics card was 8.5 to 8.8 times faster than our processor at Equihash. The 2021 report's figures for Zcash suggest a gap of about 30 times: 800 solutions a second on a GTX 1080, against 27 for a fast multi-threaded processor version. The settings and hardware differ, so this is only a hint, but it points the same way: our solver may have room to improve.
+
 **Biryukov and Khovratovich, Equihash-Nano report, 2021.** Special mining chips for Zcash's Equihash are about 90 times more energy-efficient than graphics cards, and about 500 times more than laptop processors. They saw much less room for such chips when the puzzle needs gigabytes of memory. Ours needs 9 to 37 MB, so it would not have that protection.
 
 ## A recent project like ours

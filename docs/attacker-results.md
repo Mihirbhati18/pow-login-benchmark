@@ -24,6 +24,15 @@ Phone figures are from the first of three final sessions and will be updated.
 
 For Equihash, the graphics card drew about 60 W, so a million tries cost roughly ₹2 of electricity. It did not slow itself down. The five 60-second runs differed by 1.06% (9 MB) and 0.28% (37 MB), and 10 of 10 sampled logins were reported as passing both checkers.
 
+## Fairness check
+
+The plan says our SHA-256 graphics card program must reach at least half of hashcat's speed on the same card. **It passed:** 1,704 million hashes a second against hashcat's 1,909 million, or 89%.
+
+Two more reported figures:
+
+- On Equihash, the graphics card was 8.5 times faster than all 16 processor threads at 9 MB, and 8.8 times at 37 MB.
+- On Equi-X, one login of 7 puzzles took the processor about 47 milliseconds, or about 6.7 milliseconds per puzzle.
+
 ## Conclusion
 
 Under the rule fixed in advance, a lead at least 5 times smaller than SHA-256's counts as a **clear benefit**. Both Equihash settings meet it.
@@ -33,6 +42,7 @@ Under the rule fixed in advance, a lead at least 5 times smaller than SHA-256's 
 ## How far to trust this
 
 - **Equihash speeds are a lower limit.** No other tool solves this version, so a better solver may exist. The conclusion would change if someone made one about 1.9 times faster for 9 MB, or 1.6 times faster for 37 MB. Zcash's early solvers improved by more than that, so [treat this as provisional](related-work.md).
+- For example, a solver 2.5 times faster would leave Equihash's lead only 3.8 times (9 MB) and 3.2 times (37 MB) smaller than SHA-256's. Under the rule, that is a small benefit, not a clear one.
 - **A faster SHA-256 program would not weaken the conclusion.** It would make the gap larger.
 - **Equi-X was only tested on the processor.** A graphics card might be faster, so its row is not a verdict.
 - One laptop is not every attacker. See the limits in the plan.
