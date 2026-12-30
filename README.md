@@ -16,7 +16,7 @@ Small websites often rely on third-party CAPTCHAs to stop password-guessing bots
 | Step | State |
 |---|---|
 | Test page | Working |
-| Phone measurements | Screening done on one phone, final tests next |
+| Phone measurements | [Done](docs/results.md), 300 runs per puzzle on one phone |
 | Equihash and Equi-X in the browser | Working |
 | Login server with signed, single-use puzzles | Working |
 | Attacker test on a graphics card and processor | [Done](docs/attacker-results.md) |
@@ -69,7 +69,18 @@ The Equi-X tests are skipped until it has been built.
 
 ## Results
 
-No final results yet. Phone results will be added here with the raw CSV files. The pass marks were [set before testing](docs/method.md).
+| Puzzle | Median wait on the phone | p95 wait | Server check, p95 | Gaming laptop's lead over the phone |
+|---|---|---|---|---|
+| Equi-X | **958 ms** | 1,256 ms | 2.46 ms | 164 times (processor only) |
+| Equihash 9 MB | 1,030 ms | 1,265 ms | 0.99 ms | **68 times** |
+| Equihash 37 MB | 1,024 ms | 1,645 ms | 0.17 ms | 74 times |
+| SHA-256, 20 parts | 1,068 ms | 1,491 ms | 0.06 ms | 650 times |
+
+- Only Equi-X met every target, including a median of 1 second or less. All four kept the p95 under 2 seconds.
+- Equihash cut the laptop's lead by about 9 times compared with SHA-256, with the solver we tested.
+- **No puzzle is enough by itself.** One laptop could still try a million passwords in about four hours.
+
+Details: [phone results](docs/results.md), [attacker results](docs/attacker-results.md), [related research](docs/related-work.md). The targets were [set before testing](docs/method.md).
 
 ## Limits
 

@@ -8,8 +8,8 @@ The relevant parts of each source were opened and checked, except where marked. 
 |---|---|---|
 | Proof of work alone does not stop a determined attacker | Laurie and Clayton (2004) concluded the same for spam | Agrees |
 | It should be used with rate limits, and only for suspicious logins | Liu and Camp (2006) argue it can work when combined with reputation. Tor turns it on only under attack | Agrees |
-| A gaming laptop is 63 to 74 times ahead of the phone on Equihash | Equi-X's author says graphics cards can be up to 100 times faster than processors at Equihash | Same range, different comparison |
-| Equihash narrows the attacker's lead 8 to 9.5 times compared with SHA-256 | Memory speeds vary less between machines than processor speeds (Dwork, Goldberg and Naor, 2003) | Same direction |
+| A gaming laptop is 68 to 74 times ahead of the phone on Equihash | Equi-X's author says graphics cards can be up to 100 times faster than processors at Equihash | Same range, different comparison |
+| Equihash narrows the attacker's lead 8.8 to 9.6 times compared with SHA-256 | Memory speeds vary less between machines than processor speeds (Dwork, Goldberg and Naor, 2003) | Same direction |
 | Memory-hard puzzles hold a graphics card back | Feng and Luo (2020): true for some, but one made the gap **wider** | **Only partly** |
 | Our Equihash attacker speed is only a lower limit | Early Zcash graphics card solvers were later beaten by a wide margin | **A real warning for our result** |
 
@@ -19,7 +19,7 @@ The relevant parts of each source were opened and checked, except where marked. 
 
 **Liu and Camp, Proof of Work can Work, 2006.** A reply to that paper. They agree that one fixed puzzle for everyone fails, and argue that it can work if the difficulty depends on the sender's reputation. Our server uses a simple form of this idea: only logins with recent failures get a puzzle.
 
-**Dwork, Goldberg and Naor, On Memory-Bound Functions for Fighting Spam, CRYPTO 2003** (summary page read, not the full paper). They proposed puzzles limited by memory speed, because it varies much less between machines. Their puzzle was about 4 times slower on a 233 MHz set-top box than on a 3.06 GHz workstation. That is a far smaller gap than our 63 times, but they compared processors, not a phone and a graphics card.
+**Dwork, Goldberg and Naor, On Memory-Bound Functions for Fighting Spam, CRYPTO 2003** (summary page read, not the full paper). They proposed puzzles limited by memory speed, because it varies much less between machines. Their puzzle was about 4 times slower on a 233 MHz set-top box than on a 3.06 GHz workstation. That is a far smaller gap than our 68 times, but they compared processors, not a phone and a graphics card.
 
 **Tor's defence for onion services, 2023.** The puzzle is off in normal use and turns on when a service is under stress. Tor reports about 5 to 30 milliseconds of work at first, rising to about a minute during an attack. Tor lets the difficulty rise, while we keep it fixed.
 
@@ -29,7 +29,7 @@ The relevant parts of each source were opened and checked, except where marked. 
 
 **tevador, development notes for Equi-X, 2020.** Equihash was *rejected* for Tor's puzzle because graphics cards can be up to 100 times faster than processors at it. Equi-X was made to fix this. The notes expect a graphics card to reach less than half the speed of the processor used for comparison, but call this an estimate, because no graphics card version existed. So Equi-X may be the stronger choice, and our results cannot settle it: we only tested it on a processor.
 
-**Early Equihash miners.** One author's first graphics card solver for Zcash reached 27.2 solutions a second on a GTX 980, no faster than his own processor version. A 2021 report by Equihash's designers lists 800 a second on a GTX 1080. The cards differ, but not by nearly that much, so most of the gain came from better code. Our conclusion would change if someone made our Equihash solver only 1.6 to 1.9 times faster, so **it should be treated as provisional.**
+**Early Equihash miners.** One author's first graphics card solver for Zcash reached 27.2 solutions a second on a GTX 980, no faster than his own processor version. A 2021 report by Equihash's designers lists 800 a second on a GTX 1080. The cards differ, but not by nearly that much, so most of the gain came from better code. Our conclusion would change if someone made our Equihash solver only 1.8 to 1.9 times faster, so **it should be treated as provisional.**
 
 Our graphics card was 8.5 to 8.8 times faster than our processor at Equihash. For Zcash's settings, tevador's figures give about 13 times (400 solutions a second against 30), and the 2021 report's give about 30 times (800 against 27). The settings and hardware differ, so this is only a hint, but it points the same way: our solver may have room to improve.
 
@@ -58,7 +58,7 @@ Tor's figures use a different unit, single solutions instead of full logins, so 
 | 2018 phone, without the compiler, from Tor's 25.6 minutes for 10,000 solutions | about 6.5 |
 | Our iQOO Z9 in a browser, also without the compiler | about 18 (our calculation) |
 
-Ours are in a believable range. Tor says devices without the HashX compiler are roughly 10 to 40 times slower. That is a large part of why the laptop is 164.5 times ahead of the browser, along with its 16 threads and faster cores.
+Ours are in a believable range. Tor says devices without the HashX compiler are roughly 10 to 40 times slower. That is a large part of why the laptop is 164 times ahead of the browser, along with its 16 threads and faster cores.
 
 ## Projects like ours
 
