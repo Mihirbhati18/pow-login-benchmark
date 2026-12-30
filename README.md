@@ -64,7 +64,7 @@ The 18 tests check that:
 - Equi-X gives the same answers as Tor's original C version
 - altered answers are rejected
 
-The login server has 116 tests of its own, covering replayed, expired, edited and moved puzzles, junk input, guesses sent all at once, and copied or edited device cookies. Run them with `python -m pytest` in the `server` folder.
+The login server has 142 tests of its own, covering replayed, expired, edited and moved puzzles, junk input, guesses sent all at once, copied or edited device cookies, and attempts to cheat the login lottery. Run them with `python -m pytest` in the `server` folder.
 
 The Equi-X tests are skipped until it has been built.
 

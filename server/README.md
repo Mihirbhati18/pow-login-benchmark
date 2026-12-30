@@ -44,11 +44,23 @@ Off unless the server is started with `--remember-devices`. After a correct logi
 
 After 10 failures of its own, it is treated like any other device. The cookie only skips the limits. The password is always checked.
 
+### Login lottery
+
+Off unless the server is started with `--lottery DRAWS`, for example `--lottery 250`. It replaces the block on an address:
+
+1. From 10 failures in 5 minutes, logins from that address enter a lottery.
+2. Each solved puzzle is one ticket. It works for 15 seconds from when the puzzle was issued.
+3. The server draws tickets at random, `DRAWS` times every 5 minutes, evenly spaced. Only a drawn login has its password checked.
+4. A winner has 10 seconds to use the ticket. The page does this by itself, and gives up after 2 minutes.
+
+A faster attacker gets more tickets, but never more guesses than the draws allow. The limits for each account still apply, and remembered devices skip the lottery.
+
 ## Limits
 
 - Counts are kept in memory, so they reset on restart and work for one server process only.
 - Someone using several addresses can lock an account for 5 minutes by failing 30 times. Any per-account limit has this problem.
 - Behind a proxy, the server would see only the proxy's address.
 - A copied device cookie gives its holder up to 10 extra guesses in 5 minutes on that one account. The server keeps no list of cookies, so it cannot cancel a single one. Changing `POW_SECRET` cancels them all.
+- The lottery does not block an address that keeps sending wrong puzzle answers, so checking them costs some server time.
 - There are no sessions. A successful login just says so.
 - It uses plain HTTP. A real login needs HTTPS.
