@@ -107,4 +107,4 @@ Portcullis proves that, in its model, the wait must grow with the attacker's com
 
 ## Changes
 
-None yet.
+- **31 December 2026, before any test run:** the rules did not say what happens when a remembered device uses up its own 10 failures. It is then treated like any other device.
