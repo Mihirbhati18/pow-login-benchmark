@@ -6,6 +6,8 @@ One phone (iQOO Z9, 8 GB, Chrome 159, on battery), three sessions: one on 26 Dec
 
 ## The wait
 
+![Every login wait for the four puzzles, with medians, p95 values and the two targets. Only Equi-X has a median under 1,000 ms, and every p95 is under 2,000 ms](images/graph-wait.png)
+
 300 timed runs for each puzzle. Brackets show the 95% interval.
 
 | Puzzle | Median wait | p95 wait | Slowest | Over 2 seconds |
@@ -39,7 +41,22 @@ Solving time alone, without the start-up, had a median of 889 to 933 ms for ever
 
 ## Steadiness
 
-SHA-256 and Equihash 9 MB both use 20 parts, so they can be compared directly. The p95 wait was 1.40 times the median for SHA-256 and **1.23 times for Equihash**. In theory, without start-up time, these would be 1.42 and 1.17. [Why this happens](method.md#keeping-the-comparison-fair).
+![Two histograms of the wait. Equihash 9 MB is bunched around 1,030 ms, while SHA-256 is spread from about 600 to 1,850 ms](images/graph-steadiness.png)
+
+SHA-256 and Equihash 9 MB both use 20 parts, so they can be compared directly. The p95 wait was 1.40 times the median for SHA-256 and **1.23 times for Equihash**. In theory, without start-up time, these would be 1.42 and 1.17. Looked at another way, 60% of Equihash logins finished within 10% of the median wait, against 35% for SHA-256. [Why this happens](method.md#keeping-the-comparison-fair).
+
+## Choosing a puzzle
+
+![The p95 wait on the phone against the laptop's lead. Equihash 9 MB is lowest and second furthest left, SHA-256 is far above the others](images/graph-tradeoff.png)
+
+Among the three puzzles tested on the laptop's graphics card, **Equihash 9 MB had both the shortest p95 wait and the smallest attacker's lead**. Equi-X had a similar wait, but was only tested on the processor, so its lead may be larger than shown. The attacker figures are explained in [the attacker results](attacker-results.md).
+
+## Drawing the graphs again
+
+```
+pip install -r analysis/requirements.txt
+python analysis/make_graphs.py
+```
 
 ## Limits
 
