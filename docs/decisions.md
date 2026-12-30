@@ -28,6 +28,8 @@
 | 31 Dec 2026 | Tickets last 15 seconds | Tickets for one draw only | A fast lottery draws several times before a phone can finish one puzzle |
 | 31 Dec 2026 | Remember devices with a signed cookie | Keep a list of devices on the server | Nothing to store. The cost is that one cookie cannot be cancelled on its own |
 | 31 Dec 2026 | A remembered device past its allowance is treated like any other | Refuse it | Its owner still has the normal ways in, and a stolen cookie gains only 10 guesses |
+| 31 Dec 2026 | Browser sends its tickets again with each answer | Keep the password on the server until the draw | Passwords are never stored, even for a few seconds |
+| 31 Dec 2026 | Mark lottery puzzles in the signature | Accept any solved puzzle as a ticket | A bot could save up ordinary puzzles, which last 2 minutes, before the lottery starts |
 
 ## The slow first run
 

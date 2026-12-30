@@ -49,11 +49,15 @@ class Challenges:
     def used_count(self) -> int:
         return len(self._used)
 
-    def issue(self, account: str, address: str) -> dict:
-        """Nothing is stored here, so asking for many puzzles costs the server no memory."""
+    def issue(self, account: str, address: str, lottery_life: int | None = None) -> dict:
+        """Nothing is stored here, so asking for many puzzles costs the server no memory.
+
+        A lottery puzzle is marked as one, so nobody can save up ordinary puzzles and turn
+        them into tickets."""
+        lifetime = lottery_life or self._lifetime
         puzzle = PUZZLES[self._name]
         seed = secrets.token_bytes(32)
-        payload = json.dumps([self._name, seed.hex(), int(self._clock()) + self._lifetime]).encode()
+        payload = json.dumps([self._name, seed.hex(), int(self._clock()) + lifetime, bool(lottery_life)]).encode()
         token = f"{_encode(payload)}.{_encode(self._sign(payload, account, address))}"
         return {
             "token": token,
@@ -62,7 +66,7 @@ class Challenges:
             "bits": puzzle.bits,
             "target": puzzle.target,
             "seed": seed.hex(),
-            "expires_in": self._lifetime,
+            "expires_in": lifetime,
         }
 
     def redeem(self, answer: Answer, account: str, address: str) -> Result:
@@ -75,7 +79,7 @@ class Challenges:
             return Result.MALFORMED
         if not hmac.compare_digest(signature, self._sign(payload, account, address)):
             return Result.BAD_SIGNATURE
-        name, seed_hex, expires = json.loads(payload)  # signed by us, so safe to read
+        name, seed_hex, expires, _ = json.loads(payload)  # signed by us, so safe to read
         if self._clock() >= expires:
             return Result.EXPIRED
         puzzle, seed = PUZZLES[name], bytes.fromhex(seed_hex)
@@ -86,6 +90,12 @@ class Challenges:
         if claimed is not Result.OK:
             return claimed
         return Result.OK if answer_is_valid(puzzle, seed, answer.nonces, answer.proofs) else Result.WRONG_ANSWER
+
+    @staticmethod
+    def ticket(answer: Answer) -> tuple[str, int] | None:
+        """The seed and expiry of a lottery puzzle. Only for answers that redeem has accepted."""
+        _, seed, expires, for_lottery = json.loads(_decode(answer.token.split(".")[0]))
+        return (seed, expires) if for_lottery else None
 
     def _claim(self, seed: bytes, expires: float) -> Result:
         with self._lock:

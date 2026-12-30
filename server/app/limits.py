@@ -27,17 +27,22 @@ class Limits:
     device_allowance: int = 10
     # Password checks per minute for the whole server.
     checks_per_minute: int = 600
+    # Logins drawn per window for an address under attack. It replaces the block on that address.
+    lottery_draws: int = 0  # 0 turns the lottery off
 
     def __post_init__(self) -> None:
         if self.puzzle_after_pair >= min(self.block_pair, self.block_account):
             raise ValueError("The pair must reach a puzzle before it is blocked")
         if self.puzzle_after_address >= self.block_address:
             raise ValueError("The address must reach a puzzle before it is blocked")
+        if self.lottery_draws < 0:
+            raise ValueError("The lottery cannot draw fewer than 0 logins")
 
 
 class Status(enum.Enum):
     ALLOWED = "allowed"
     PUZZLE = "puzzle"
+    LOTTERY = "lottery"
     BLOCKED = "blocked"
     BUSY = "busy"
 
@@ -65,11 +70,15 @@ class Guard:
         with self._lock:
             return self._status(account, address, device)[0]
 
-    def begin(self, account: str, address: str, solved: bool, device: str | None = None) -> Attempt:
+    def begin(self, account: str, address: str, solved: bool, device: str | None = None, drawn: bool = False) -> Attempt:
         """Takes a place for one password check, or says why not."""
         with self._lock:
             status, keys = self._status(account, address, device)
-            if status is Status.BLOCKED or (status is Status.PUZZLE and not solved):
+            if (
+                status is Status.BLOCKED
+                or (status is Status.PUZZLE and not (solved or drawn))
+                or (status is Status.LOTTERY and not drawn)
+            ):
                 return Attempt(status)
             now = self._clock()
             while self._checks and self._checks[0] <= now - 60:
@@ -110,7 +119,11 @@ class Guard:
             return Status.ALLOWED, (("device", device),)
         keys = self._keys(account, address)
         pair, by_address, by_account = (self._count(key) for key in keys)
-        if pair >= limits.block_pair or by_address >= limits.block_address or by_account >= limits.block_account:
+        if pair >= limits.block_pair or by_account >= limits.block_account:
+            return Status.BLOCKED, keys
+        if limits.lottery_draws and by_address >= limits.puzzle_after_address:
+            return Status.LOTTERY, keys
+        if by_address >= limits.block_address:
             return Status.BLOCKED, keys
         if pair >= limits.puzzle_after_pair or by_address >= limits.puzzle_after_address:
             return Status.PUZZLE, keys

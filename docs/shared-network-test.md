@@ -108,3 +108,4 @@ Portcullis proves that, in its model, the wait must grow with the attacker's com
 ## Changes
 
 - **31 December 2026, before any test run:** the rules did not say what happens when a remembered device uses up its own 10 failures. It is then treated like any other device.
+- **31 December 2026, before any test run:** details of the lottery that the rules left open. A drawn ticket must be used within 10 seconds. If nobody is waiting, the next ticket is drawn at once, but missed draws are not saved up.

@@ -96,6 +96,15 @@ Each attempt is counted as a failure before the password check, and taken back i
 
 A wrong puzzle answer counts against the address, not the account. Otherwise anyone could lock an account without solving anything.
 
+### Login lottery
+
+This is optional and replaces the block on an address. A solved puzzle becomes a ticket, and the server draws tickets at a fixed rate.
+
+- **No timer.** Draws that have come due are made the next time the address is used. The result is the same as drawing on time, because a ticket only counts if it had not expired at the moment of the draw.
+- **No saving up.** Draws missed while nobody was waiting are lost. Lottery puzzles carry their own signed mark and last 15 seconds, so ordinary puzzles cannot be collected in advance and used as tickets.
+- **Passwords are not stored.** The browser sends its earlier tickets with each new answer. If one was drawn, the password in that request is checked.
+- **Bounded memory.** Each ticket needs a used puzzle, and the server remembers at most 100,000 of those. Expired tickets are cleared every 15 seconds.
+
 | File in `server/app` | Job |
 |---|---|
 | `main.py` | Login endpoint, password check, size limit |
@@ -103,3 +112,4 @@ A wrong puzzle answer counts against the address, not the account. Otherwise any
 | `puzzles.py` | Checks SHA-256 and Equihash in Python, and Equi-X through Node |
 | `limits.py` | Rate limits and the rule for needing a puzzle |
 | `devices.py` | Signed cookies for browsers that have logged in before |
+| `lottery.py` | Collects tickets for an address under attack and draws winners |
