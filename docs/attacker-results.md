@@ -43,7 +43,7 @@ Under the rule fixed in advance, a lead at least 5 times smaller than SHA-256's 
 
 ## How far to trust this
 
-- **Equihash speeds are a lower limit.** No other tool solves this version, so a better solver may exist. The conclusion would change if someone made one about 1.9 times faster for 9 MB, or 1.8 times faster for 37 MB. Zcash's early solvers improved by more than that, so [treat this as provisional](related-work.md).
+- **Equihash speeds are a lower limit.** No other tool solves this version, so a better solver may exist. The conclusion would change if someone made one about 1.9 times faster for 9 MB, or 1.8 times faster for 37 MB. Zcash's early solvers improved by more than that, so [a faster solver could reduce this benefit](related-work.md).
 - For example, a solver 2.5 times faster would leave Equihash's lead only 3.8 times (9 MB) and 3.5 times (37 MB) smaller than SHA-256's. Under the rule, that is a small benefit, not a clear one.
 - **A faster SHA-256 program would not weaken the conclusion.** It would make the gap larger.
 - **Equi-X was only tested on the processor.** A graphics card might be faster, so its row is not a verdict.

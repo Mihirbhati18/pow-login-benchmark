@@ -20,6 +20,7 @@ Small websites often rely on third-party CAPTCHAs to stop password-guessing bots
 | Equihash and Equi-X in the browser | Working |
 | Login server with signed, single-use puzzles | Working |
 | Attacker test on a graphics card and processor | [Done](docs/attacker-results.md) |
+| Shared network test: stopping one bot without locking out everyone else | [Planned](docs/shared-network-test.md) |
 
 ## What works now
 
@@ -104,6 +105,7 @@ AssemblyScript, Rust, WebAssembly, JavaScript, Node.js, Python, FastAPI, pytest,
 - [How it works](docs/architecture.md)
 - [Test method and pass marks](docs/method.md)
 - [Attacker test plan](docs/attacker-test.md) and [results](docs/attacker-results.md)
+- [Shared network test: the rules](docs/shared-network-test.md)
 - [How the results compare with published research](docs/related-work.md)
 - [Decisions](docs/decisions.md)
 

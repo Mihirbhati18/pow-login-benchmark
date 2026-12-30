@@ -23,6 +23,9 @@
 | 25 Dec 2026 | Keep counts in memory | Redis | One process is enough for this step |
 | 26 Dec 2026 | Add an attacker test, including our own graphics card programs | Stop after the phone and server tests | More time is available, and this is the reason for using memory-hard puzzles |
 | 26 Dec 2026 | Fix the conclusions table before measuring | Decide after seeing results | Stops us choosing a mark that suits the result |
+| 31 Dec 2026 | Compare five ways to protect a shared address | Study puzzles on top of rate limits only | Our rate limit already stops an address after about 40 puzzles, so puzzles on top of it add little |
+| 31 Dec 2026 | Test a login lottery | Puzzle priority, where the most work goes first | A fixed draw caps the bot's guesses however fast it is, and nobody has to outbid it |
+| 31 Dec 2026 | Tickets last 15 seconds | Tickets for one draw only | A fast lottery draws several times before a phone can finish one puzzle |
 
 ## The slow first run
 
