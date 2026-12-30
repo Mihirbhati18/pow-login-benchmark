@@ -26,6 +26,8 @@
 | 31 Dec 2026 | Compare five ways to protect a shared address | Study puzzles on top of rate limits only | Our rate limit already stops an address after about 40 puzzles, so puzzles on top of it add little |
 | 31 Dec 2026 | Test a login lottery | Puzzle priority, where the most work goes first | A fixed draw caps the bot's guesses however fast it is, and nobody has to outbid it |
 | 31 Dec 2026 | Tickets last 15 seconds | Tickets for one draw only | A fast lottery draws several times before a phone can finish one puzzle |
+| 31 Dec 2026 | Remember devices with a signed cookie | Keep a list of devices on the server | Nothing to store. The cost is that one cookie cannot be cancelled on its own |
+| 31 Dec 2026 | A remembered device past its allowance is treated like any other | Refuse it | Its owner still has the normal ways in, and a stolen cookie gains only 10 guesses |
 
 ## The slow first run
 

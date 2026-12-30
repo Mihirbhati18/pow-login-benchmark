@@ -102,3 +102,4 @@ A wrong puzzle answer counts against the address, not the account. Otherwise any
 | `challenges.py` | Makes and checks signed puzzles |
 | `puzzles.py` | Checks SHA-256 and Equihash in Python, and Equi-X through Node |
 | `limits.py` | Rate limits and the rule for needing a puzzle |
+| `devices.py` | Signed cookies for browsers that have logged in before |

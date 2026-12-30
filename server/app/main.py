@@ -14,13 +14,14 @@ from typing import Annotated
 
 from argon2 import PasswordHasher
 from argon2.exceptions import VerifyMismatchError
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, Request, Response
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse
 from starlette.exceptions import HTTPException
 from pydantic import BaseModel, ConfigDict, Field
 
 from .challenges import MAX_TOKEN, Answer, Challenges, Result
+from .devices import LIFETIME, Devices
 from .limits import Guard, Limits, Status, normal_account, normal_address
 from .puzzles import PUZZLES
 
@@ -58,6 +59,7 @@ class Settings:
     puzzle: str = "sha256-20"
     puzzle_lifetime: int = 120  # seconds
     limits: Limits = field(default_factory=Limits)
+    remember_devices: bool = False
     accounts: dict[str, str] = field(default_factory=example_accounts)
     clock: Callable[[], float] = time.time
 
@@ -142,11 +144,12 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         raise ValueError(f"Unknown puzzle {settings.puzzle!r}. Choose from: {', '.join(PUZZLES)}")
     guard = Guard(settings.limits, settings.clock)
     challenges = Challenges(settings.secret, settings.puzzle, settings.puzzle_lifetime, settings.clock)
+    devices = Devices(settings.secret, settings.clock)
     passwords = Passwords(settings.accounts)
 
     app = FastAPI(title="Proof-of-work login", docs_url=None, redoc_url=None, openapi_url=None)
     app.add_middleware(SafeResponses)
-    app.state.guard, app.state.challenges = guard, challenges
+    app.state.guard, app.state.challenges, app.state.devices = guard, challenges, devices
 
     @app.exception_handler(RequestValidationError)
     def bad_request(_request, _error_details):
@@ -165,12 +168,15 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         return _error(429, "too_many_attempts", {"retry-after": str(settings.limits.window)})
 
     @app.post("/api/login")
-    def login(body: LoginIn, request: Request):
+    def login(body: LoginIn, request: Request, response: Response):
         account = normal_account(body.username)
         # The direct connection. Behind a proxy this must become the proxy's trusted header.
         address = normal_address(request.client.host)
 
-        status = guard.status(account, address)
+        cookie = devices.cookie_name(account)
+        device = devices.read(request.cookies.get(cookie), account) if settings.remember_devices else None
+
+        status = guard.status(account, address, device)
         if status is Status.BLOCKED:
             return refused(status)
 
@@ -185,14 +191,19 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                 return puzzle_needed(account, address, result.value)
             solved = True
 
-        status = guard.begin(account, address, solved)
-        if status is Status.PUZZLE:
+        attempt = guard.begin(account, address, solved, device)
+        if attempt.status is Status.PUZZLE:
             return puzzle_needed(account, address, "too_many_failures")
-        if status is not Status.ALLOWED:
-            return refused(status)
+        if attempt.status is not Status.ALLOWED:
+            return refused(attempt.status)
         if not passwords.match(account, body.password):
             return _error(401, "wrong_login")
-        guard.succeeded(account, address)
+        guard.succeeded(attempt)
+        if settings.remember_devices:
+            response.set_cookie(
+                cookie, devices.issue(account, device), max_age=LIFETIME, path="/api/login",
+                httponly=True, samesite="strict", secure=request.url.scheme == "https",
+            )
         return {"ok": True}
 
     def serve(path: str):

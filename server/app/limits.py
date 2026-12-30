@@ -23,6 +23,8 @@ class Limits:
     block_pair: int = 10
     block_address: int = 50
     block_account: int = 30  # one account, any address
+    # A remembered device has its own allowance, so other people's failures cannot lock it out.
+    device_allowance: int = 10
     # Password checks per minute for the whole server.
     checks_per_minute: int = 600
 
@@ -40,6 +42,12 @@ class Status(enum.Enum):
     BUSY = "busy"
 
 
+@dataclass(frozen=True)
+class Attempt:
+    status: Status
+    keys: tuple[tuple, ...] = ()  # what the attempt was counted against
+
+
 class Guard:
     def __init__(self, limits: Limits, clock: Callable[[], float]):
         self._limits = limits
@@ -53,31 +61,32 @@ class Guard:
     def tracked(self) -> int:
         return len(self._failures)
 
-    def status(self, account: str, address: str) -> Status:
+    def status(self, account: str, address: str, device: str | None = None) -> Status:
         with self._lock:
-            return self._status(account, address)
+            return self._status(account, address, device)[0]
 
-    def begin(self, account: str, address: str, solved: bool) -> Status:
+    def begin(self, account: str, address: str, solved: bool, device: str | None = None) -> Attempt:
         """Takes a place for one password check, or says why not."""
         with self._lock:
-            status = self._status(account, address)
+            status, keys = self._status(account, address, device)
             if status is Status.BLOCKED or (status is Status.PUZZLE and not solved):
-                return status
+                return Attempt(status)
             now = self._clock()
             while self._checks and self._checks[0] <= now - 60:
                 self._checks.popleft()
             if len(self._checks) >= self._limits.checks_per_minute:
-                return Status.BUSY
+                return Attempt(Status.BUSY)
             self._checks.append(now)
-            for key in self._keys(account, address):
+            for key in keys:
                 self._failures.setdefault(key, deque()).append(now)
-            return Status.ALLOWED
+            return Attempt(Status.ALLOWED, keys)
 
-    def succeeded(self, account: str, address: str) -> None:
-        """Takes back the attempt counted by begin, and clears this account at this address."""
-        pair, *others = self._keys(account, address)
+    def succeeded(self, attempt: Attempt) -> None:
+        """Takes back the attempt counted by begin, and clears this account at this address,
+        or this device if it was a remembered one."""
+        own, *others = attempt.keys
         with self._lock:
-            self._failures.pop(pair, None)
+            self._failures.pop(own, None)
             for key in others:
                 times = self._failures.get(key)
                 if times:
@@ -93,15 +102,19 @@ class Guard:
             if len(times) < self._limits.block_address:
                 times.append(self._clock())
 
-    def _status(self, account: str, address: str) -> Status:
+    def _status(self, account: str, address: str, device: str | None) -> tuple[Status, tuple[tuple, ...]]:
         self._cleanup()
         limits = self._limits
-        pair, by_address, by_account = (self._count(key) for key in self._keys(account, address))
+        # Past its allowance, a remembered device is treated like any other.
+        if device and self._count(("device", device)) < limits.device_allowance:
+            return Status.ALLOWED, (("device", device),)
+        keys = self._keys(account, address)
+        pair, by_address, by_account = (self._count(key) for key in keys)
         if pair >= limits.block_pair or by_address >= limits.block_address or by_account >= limits.block_account:
-            return Status.BLOCKED
+            return Status.BLOCKED, keys
         if pair >= limits.puzzle_after_pair or by_address >= limits.puzzle_after_address:
-            return Status.PUZZLE
-        return Status.ALLOWED
+            return Status.PUZZLE, keys
+        return Status.ALLOWED, keys
 
     @staticmethod
     def _keys(account: str, address: str) -> tuple[tuple, tuple, tuple]:
