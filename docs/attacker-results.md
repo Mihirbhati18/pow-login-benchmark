@@ -6,6 +6,8 @@ The solvers and timing runs were done separately from this repository, and the s
 
 ## Results
 
+![The laptop's lead over the phone: 650 times for SHA-256, 164 for Equi-X on the processor only, 74 for Equihash 37 MB and 68 for Equihash 9 MB](images/graph-lead.png)
+
 | Puzzle | Fastest laptop part | Laptop logins per second | Phone logins per second | Laptop's lead | Lead compared with SHA-256 |
 |---|---|---|---|---|---|
 | SHA-256, 20 parts | RTX 3050 | 608.66 | 0.937 | 650 times | – |

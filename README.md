@@ -69,6 +69,8 @@ The Equi-X tests are skipped until it has been built.
 
 ## Results
 
+<img src="docs/images/graph-tradeoff.png" alt="The p95 wait on the phone against a gaming laptop's lead. Equihash 9 MB has a short wait and the smallest lead" width="700">
+
 | Puzzle | Median wait on the phone | p95 wait | Server check, p95 | Gaming laptop's lead over the phone |
 |---|---|---|---|---|
 | Equi-X | **958 ms** | 1,256 ms | 2.46 ms | 164 times (processor only) |
